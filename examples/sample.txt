@@ -1,0 +1,1 @@
+query orders where customer_id table_scan true index missing
