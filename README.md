@@ -6,12 +6,12 @@
 
 Review query notes for missing indexes and table-scan risks. It solves review drift by turning plain-text plans into deterministic CI-friendly findings.
 
-## Input Contract 8
+## Input Contract
 
 Accepts query review notes. The reader supports plain text, JSON, JSONL, and CSV so the
 tool can fit into scripts, CI jobs, and review exports.
 
-## CLI Walkthrough 8
+## CLI Walkthrough
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -20,7 +20,7 @@ db-index-advisor examples/sample.txt --json --fail-on medium
 python -m db_index_advisor --help
 ```
 
-## Rule Surface 8
+## Rule Surface
 
 | Rule | Severity | Meaning |
 |---|---:|---|
@@ -28,7 +28,7 @@ python -m db_index_advisor --help
 | `missing-index` | medium | index is missing |
 | `large-table` | low | large table mentioned |
 
-## Validation Notes 8
+## Validation Notes
 
 ```bash
 ruff check .
