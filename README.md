@@ -1,33 +1,32 @@
 # DB Index Advisor
 
-Review query notes for missing indexes and table-scan risks. This repo keeps the work close to the terminal: clear input, predictable output, and no service to babysit.
+This repository turns a tiny plain text into reviewable signals for database review.
 
-## Project card
+![DB Index Advisor cover](assets/readme-cover.svg)
 
-<img src="assets/readme-cover.svg" alt="DB Index Advisor cover" width="100%" />
+## Decision points
 
-| Detail | Value |
-| --- | --- |
-| Area | developer tools |
-| Command | `db-index-advisor` |
-| Example | `examples/sample.txt` |
+- `table-scan` - table scan detected (high); add or verify suitable index.
+- `missing-index` - index is missing (medium); create index for filter or join key.
+- `large-table` - large table mentioned (low); estimate query cost.
 
-## What would make me stop a review
+## Inspection line
 
-| Stopper | Level | Why it matters |
-| --- | --- | --- |
-| `table-scan` | high | table scan detected |
-| `missing-index` | medium | index is missing |
-| `large-table` | low | large table mentioned |
+![Workflow diagram](assets/readme-diagram.svg)
 
-## Run from a fresh clone
+## Fresh clone path
 
 ```bash
 git clone https://github.com/mertefekurt/db-index-advisor.git
 cd db-index-advisor
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install -e ".[dev]"
 db-index-advisor examples/sample.txt
-db-index-advisor examples/sample.txt --json
+```
+
+## Maintenance rhythm
+
+```bash
+ruff check .
+pytest
+python -m db_index_advisor --help
 ```
