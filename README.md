@@ -1,20 +1,12 @@
-# DB Index Advisor
+# Db Index Advisor
 
-This repository turns a tiny plain text into reviewable signals for database review.
+![Db Index Advisor cover](assets/readme-cover.svg)
 
-![DB Index Advisor cover](assets/readme-cover.svg)
+Review query notes for missing indexes and table-scan risks.
 
-## Decision points
+`Python`
 
-- `table-scan` - table scan detected (high); add or verify suitable index.
-- `missing-index` - index is missing (medium); create index for filter or join key.
-- `large-table` - large table mentioned (low); estimate query cost.
-
-## Inspection line
-
-![Workflow diagram](assets/readme-diagram.svg)
-
-## Fresh clone path
+## Start here
 
 ```bash
 git clone https://github.com/mertefekurt/db-index-advisor.git
@@ -23,10 +15,8 @@ python -m pip install -e ".[dev]"
 db-index-advisor examples/sample.txt
 ```
 
-## Maintenance rhythm
+## Repository
 
-```bash
-ruff check .
-pytest
-python -m db_index_advisor --help
-```
+[Open the source on GitHub →](https://github.com/mertefekurt/db-index-advisor)
+
+[MIT License](LICENSE)
